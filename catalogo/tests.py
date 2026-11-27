@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from .models import Automovil, Cliente
 
 
@@ -12,6 +12,18 @@ class ApiRootTests(TestCase):
 
 
 class AutomovilEndpointTests(TestCase):
+    @override_settings(CORS_ALLOWED_ORIGINS=["http://localhost:5173"])
+    def test_api_allows_local_frontend_origin(self):
+        response = self.client.get(
+            "/automoviles/",
+            HTTP_ORIGIN="http://localhost:5173",
+        )
+
+        self.assertEqual(
+            response["access-control-allow-origin"],
+            "http://localhost:5173",
+        )
+
     def test_get_lists_automoviles(self):
         response = self.client.get("/automoviles/")
 

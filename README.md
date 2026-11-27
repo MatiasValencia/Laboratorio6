@@ -30,3 +30,14 @@ se pueden administrar desde `/admin/`.
 
 La comparación de líneas y la reflexión de este recurso están en
 [EVIDENCIA.md](./EVIDENCIA.md).
+
+## Despliegue de demostración en Render
+
+El archivo `render.yaml` define el servicio Django gratuito. En Render, crea un
+Blueprint desde este repositorio y acepta las variables generadas. La clave
+secreta se genera en Render; `DEBUG` queda desactivado y el host público se
+acepta mediante `RENDER_EXTERNAL_HOSTNAME`.
+
+El servicio usa el archivo SQLite incluido en el repositorio. El plan gratuito
+no garantiza persistencia de los cambios en la base de datos tras reinicios o
+nuevos despliegues; no lo uses para datos reales.

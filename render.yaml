@@ -13,4 +13,4 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: CORS_ALLOWED_ORIGINS
-        value: https://laboratorio8-frontend-gabriel.onrender.com
+        value: https://lab8-frontend-sigma.vercel.app
